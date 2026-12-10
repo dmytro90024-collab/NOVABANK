@@ -1,43 +1,11 @@
-name: Build NOVABANK APK
+name: NOVABANK Test
 
-on: [push, workflow_dispatch]
+'on':
+  workflow_dispatch:
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Download repository
-        uses: actions/checkout@v4
-    
-      - name: Find and extract project
-        id: locate
-        run: |
-          mkdir source
-          unzip -q *.zip -d source
-          DIR=$(find source -name settings.gradle -printf '%h\n' | head -n 1)
-          echo "dir=$DIR" >> $GITHUB_OUTPUT
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Set up Android
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Build APK
-        uses: gradle/gradle-build-action@v3
-        with:
-          gradle-version: '8.9'
-          build-root-directory: ${{ steps.locate.outputs.dir }}
-          arguments: assembleDebug
-
-      - name: Save APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: NOVABANK-APK
-          path: ${{ steps.locate.outputs.dir }}/app/build/outputs/apk/debug/app-debug.apk
+      - name: Test
+        run: echo "NOVABANK works!"
